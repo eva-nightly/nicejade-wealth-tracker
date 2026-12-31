@@ -1,4 +1,5 @@
 import OpenAI from 'openai'
+import { withEval } from '../../../evaluation/report.js';
 
 interface AIConfig {
   model: string
@@ -38,6 +39,7 @@ const getOpenAIConfig = (aiConfig: AIConfig): OpenAIConfig => {
   return { apiKey, baseURL }
 }
 
+// @uxid server/src/controllers/advice::callOpenAI
 const callOpenAI = async (
   openai: OpenAI,
   messages: ChatMessage[],
@@ -108,7 +110,7 @@ export const generateAdvice = async (request, reply) => {
     const config = getOpenAIConfig(settings)
     console.log(`AI config:`, config)
 
-    const openai = new OpenAI(config)
+    const openai = withEval(new OpenAI(config))
     const result = await callOpenAI(openai, chatMessages, model, Number(temperature) || 0.7)
 
     if (result.success && result.stream) {

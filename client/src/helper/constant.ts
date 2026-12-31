@@ -137,6 +137,7 @@ export const STORAGE_LIQUIDITY_FILTER = 'liquidity-filter'
 
 export const STORAGE_ACCOUNT_FILTER = 'account-filter'
 
+// @uxid client/src/helper/constant::PROMPT_TEMPLATE
 export const PROMPT_TEMPLATE = `As a professional financial advisor with extensive experience in wealth management and market insights, please provide personalized financial advice based on the following user information and market conditions.
 
 ## Asset Details
@@ -193,6 +194,7 @@ Please ensure recommendations:
   - Offer specific implementation steps
   - Respond in {language}`
 
+// @uxid client/src/helper/constant::REPORT_PROMPT_TEMPLATE
 export const REPORT_PROMPT_TEMPLATE = `As a professional wealth manager, write a {periodName} wealth report for the user based on the structured data below. Be insightful, concrete, and actionable, and reference the figures directly.
 
 ## Reporting Period

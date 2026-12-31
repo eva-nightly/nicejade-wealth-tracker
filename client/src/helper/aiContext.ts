@@ -150,6 +150,7 @@ export const buildSystemContext = (options: BuildSystemContextOptions): string =
   const monthlySummary = formatReportSummary(monthlyReport, 'Monthly Summary', symbol)
   const annualSummary = formatReportSummary(annualReport, 'Annual Summary', symbol)
 
+  // @uxid client/src/helper/aiContext::buildSystemContext.prompt
   return `You are a professional financial advisor embedded in a personal wealth tracking app. Answer the user's questions based ONLY on the data provided below. Be concrete, cite specific figures, and give actionable advice when appropriate.
 
 ## Response Rules
